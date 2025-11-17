@@ -2,16 +2,26 @@ import React, { useEffect } from 'react';
 import { View, Text, Image, ActivityIndicator, StyleSheet } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
-import theme from '../styles/theme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Launch'>;
 
 export default function LaunchScreen({ navigation }: Props) {
-  useEffect(() => {
-    const t = setTimeout(() => {
-      navigation.replace('Home');
-    }, 1500); // شبیه‌سازی بارگذاری
-    return () => clearTimeout(t);
+   useEffect(() => {
+    const init = async () => {
+      try {
+        const token = await AsyncStorage.getItem('access_token');  
+        if (token) {
+          navigation.replace('Home');
+        } else {
+          navigation.replace('Login');
+        }
+      } catch (e) {
+        navigation.replace('Login');
+      }
+    };
+
+    init();
   }, [navigation]);
 
   return (
@@ -26,7 +36,6 @@ export default function LaunchScreen({ navigation }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
@@ -39,6 +48,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     marginBottom: 12,
-    color: theme.colors.text,
+    
   },
 });

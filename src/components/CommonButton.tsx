@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import theme from '../styles/theme';
+//import theme from '../styles/theme';
 
 type Props = {
   title: string;
@@ -18,7 +18,7 @@ export default function CommonButton({ title, onPress, disabled }: Props) {
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: theme.colors.primary,
+    //backgroundColor: theme.colors.primary,
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 10,
