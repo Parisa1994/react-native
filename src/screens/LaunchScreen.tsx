@@ -7,22 +7,30 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 type Props = NativeStackScreenProps<RootStackParamList, 'Launch'>;
 
 export default function LaunchScreen({ navigation }: Props) {
-   useEffect(() => {
-    const init = async () => {
-      try {
-        const token = await AsyncStorage.getItem('access_token');  
-        if (token) {
-          navigation.replace('Home');
-        } else {
-          navigation.replace('Login');
-        }
-      } catch (e) {
-        navigation.replace('Login');
-      }
-    };
 
-    init();
-  }, [navigation]);
+   useEffect(() => {
+   
+      navigation.replace('Home');
+      
+  }, []);
+
+
+  //  useEffect(() => {
+  //   const init = async () => {
+  //     try {
+  //       const token = await AsyncStorage.getItem('access_token');  
+  //       if (token) {
+  //         navigation.replace('Home');
+  //       } else {
+  //         navigation.replace('Login');
+  //       }
+  //     } catch (e) {
+  //       navigation.replace('Login');
+  //     }
+  //   };
+
+  //   init();
+  // }, [navigation]);
 
   return (
     <View style={styles.container}>

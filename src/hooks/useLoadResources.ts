@@ -15,8 +15,6 @@ export default function useLoadResources() {
         await Asset.loadAsync([
           require('../assets/images/logo.png'),
         ]);
-
-        // هر ریسورس دیگه‌ای که موقع لانچ لازم داری اینجا لود کن
       } catch (e) {
         console.warn('Error loading resources', e);
       } finally {

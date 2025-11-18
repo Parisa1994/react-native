@@ -11,7 +11,7 @@ const HomeScreen: React.FC = () => {
 
   return (
     <CompactLayout>
-    <SafeAreaView
+      <SafeAreaView
       style={[
         styles.root,
         { backgroundColor: colors.background },
@@ -65,7 +65,6 @@ const HomeScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   root: {
-    
     flex: 1,
     alignItems: 'center'
   },
